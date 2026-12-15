@@ -77,6 +77,8 @@ DEFAULT_EFFECTS: dict[str, list[str]] = {
     "alisio1550":   ["Ilusion", "Aurora", "Patriot", "Verona", "Charm", "Viva", "Cocktail", "Campfire", "Royal", "Scarlett", "Lava", "Magma"],
     "alisio1850":   ["Ilusion", "Aurora", "Patriot", "Verona", "Charm", "Viva", "Cocktail", "Campfire", "Royal", "Scarlett", "Lava", "Magma"],
     "alisio850":    ["Ilusion", "Aurora", "Patriot", "Verona", "Charm", "Viva", "Cocktail", "Campfire", "Royal", "Scarlett", "Lava", "Magma"],
+    # Evonic Volta
+    "volectra800":  ["Gold", "Ignite", "Vero", "Spectrum", "Embers", "Red", "Green", "Blue", "Violet", "White"],
 }
 
 import asyncio
