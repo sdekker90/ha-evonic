@@ -78,7 +78,7 @@ DEFAULT_EFFECTS: dict[str, list[str]] = {
     "alisio1850":   ["Ilusion", "Aurora", "Patriot", "Verona", "Charm", "Viva", "Cocktail", "Campfire", "Royal", "Scarlett", "Lava", "Magma"],
     "alisio850":    ["Ilusion", "Aurora", "Patriot", "Verona", "Charm", "Viva", "Cocktail", "Campfire", "Royal", "Scarlett", "Lava", "Magma"],
     # Evonic Volta
-    "volectra800":  ["Gold", "Ignite", "Vero", "Spectrum", "Embers", "Red", "Green", "Blue", "Violet", "White"],
+    "volectra800":  ["Gold", "Ignite", "Vero", "Spectrum", "Embers", "Red", "Green", "Blue", "Violet", "White", "Color"],
 }
 
 import asyncio
@@ -235,7 +235,14 @@ class Evonic:
             EvonicConnectionError: Both HTTP and WebSocket requests failed
         """
         try:
-            return await self.http_request(uri, method, data, host, scheme)
+            response = await self.http_request(uri, method, data, host, scheme)
+            # Some firmware has no HTTP command endpoints and answers unknown
+            # paths with its web page and a 200 status, so nothing is executed.
+            if (host is None and uri.startswith(("/voice?", "/cmd?"))
+                    and response.headers.get("Content-Type", "").startswith("text/html")
+                    and (await response.text(errors="replace")).lstrip().lower().startswith("<!doctype html")):
+                raise EvonicConnectionError("Device does not support commands over HTTP")
+            return response
         except (EvonicConnectionError, EvonicConnectionTimeoutError) as err:
             if host is not None:
                 raise
